@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: Apache-2.0
+
+syntax = "proto3";
+
+package vaccel.session;
+option go_package = "twirp-vaccel/go-server/generated/vaccel/session;session";
+
+message CreateRequest {
+	uint32 flags = 1;
+}
+
+message CreateResponse {
+	int64 session_id = 1;
+}
+
+message UpdateRequest {
+	int64 session_id = 1;
+	uint32 flags = 2;
+}
+
+message DestroyRequest {
+	int64 session_id = 1;
+}

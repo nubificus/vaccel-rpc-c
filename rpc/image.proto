@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package vaccel.image;
+option go_package = "twirp-vaccel/go-server/generated/vaccel/image;image";
+
+message Request {
+	int64 session_id = 1;
+	bytes image = 2;
+}
+
+message Response {
+	bytes tags = 1;
+}

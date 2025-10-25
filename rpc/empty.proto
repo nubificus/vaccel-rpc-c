@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+
+syntax = "proto3";
+
+package vaccel.empty;
+option go_package = "twirp-vaccel/go-server/generated/vaccel/empty;empty";
+
+message Empty {}

@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: Apache-2.0
+
+syntax = "proto3";
+
+
+import "session.proto";
+import "resource.proto";
+import "image.proto";
+import "vaccel.proto";
+import "genop.proto";
+import "empty.proto";
+import "tf.proto";
+import "tflite.proto";
+import "torch.proto";
+
+package vaccel.service;
+option go_package = "twirp-vaccel/go-server/generated/vaccel/service;service";
+
+
+// VaccelService defines the RPC service interface
+service Vaccel {
+	// Session handling
+	rpc CreateSession(vaccel.session.CreateRequest) returns (vaccel.session.CreateResponse);
+	rpc UpdateSession(vaccel.session.UpdateRequest) returns (vaccel.Error);
+	rpc DestroySession(vaccel.session.DestroyRequest) returns (vaccel.Error);
+
+	// TensorFlow
+	rpc TensorflowModelLoad(vaccel.tf.ModelLoadRequest) returns (vaccel.tf.ModelLoadResponse);
+	rpc TensorflowModelUnload(vaccel.tf.ModelUnloadRequest) returns (vaccel.tf.ModelUnloadResponse);
+	rpc TensorflowModelRun(vaccel.tf.ModelRunRequest) returns (vaccel.tf.ModelRunResponse);
+
+	// TensorFlow Lite
+	rpc TensorflowLiteModelLoad(vaccel.tflite.ModelLoadRequest) returns (vaccel.empty.Empty);
+	rpc TensorflowLiteModelUnload(vaccel.tflite.ModelUnloadRequest) returns (vaccel.empty.Empty);
+	rpc TensorflowLiteModelRun(vaccel.tflite.ModelRunRequest) returns (vaccel.tflite.ModelRunResponse);
+
+	// Torch
+	rpc TorchModelLoad(vaccel.torch.ModelLoadRequest) returns (vaccel.empty.Empty);
+	rpc TorchModelRun(vaccel.torch.ModelRunRequest) returns (vaccel.torch.ModelRunResponse);
+
+	// vAccel resource handling
+	rpc RegisterResource(vaccel.resource.RegisterRequest) returns (vaccel.resource.RegisterResponse);
+	rpc UnregisterResource(vaccel.resource.UnregisterRequest) returns (vaccel.empty.Empty);
+	
+	rpc ImageClassification(vaccel.image.Request) returns (vaccel.image.Response);
+
+	rpc Genop(vaccel.genop.Request) returns (vaccel.genop.Response);
+}
